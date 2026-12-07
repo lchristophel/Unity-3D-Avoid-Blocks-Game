@@ -30,6 +30,19 @@ public class Game : MonoBehaviour
         RunnerPosition.x = Mathf.Clamp(RunnerPosition.x, -laneEdge, laneEdge);
         transform.position = RunnerPosition;
 
+        for(int i = blocks.Count -1; i >= 0 ; i--) 
+        {
+            blocks[i].transform.position += Vector3.down * fallSpeed * Time.deltaTime;
 
+            Vector3 CubeTempPos = blocks[i].transform.position;
+
+            if(Mathf.Abs(CubeTempPos.x - transform.position.x) < 1f && Mathf.Abs(CubeTempPos.y - transform.position.y) < 1f)
+            {
+                Debug.Log("Game Over ! Score = " + score);
+                enabled = false;
+                return;
+            }
+
+        }
     }
 }
