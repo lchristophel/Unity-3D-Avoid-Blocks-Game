@@ -2,15 +2,28 @@ using UnityEngine;
 
 public class Game : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private float speed = 6f;
+    [SerializeField] private float laneEdge = 4f;
+    [SerializeField] private GameObject blockPrefab;
+    [SerializeField] private float spawnEvery = 1f;
+    [SerializeField] private float fallSpeed = 5f;
+    [SerializeField] private float speedUp = 0.2f;
+    private float score;
+    private List<GameObject> blocks = new List<GameObject>();
+    private float timer;
 
-    // Update is called once per frame
     void Update()
     {
-        
+        score += Time.deltaTime;
+        fallSpeed += speedUp * Time.deltaTime;
+        timer += Time.deltaTime;
+
+        if(timer >= spawnEvery)
+        {
+            timer -= spawnEvery;
+            Vector3 spot = new Vector3(Random.Range(-laneEdge, laneEdge), 10f, 0f);
+            blocks.Add(Instantiate(blockPrefab, spot, Quaternion.identity));
+        }
+
     }
 }
