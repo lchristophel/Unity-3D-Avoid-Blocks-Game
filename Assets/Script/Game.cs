@@ -24,6 +24,12 @@ public class Game : MonoBehaviour
             Vector3 spot = new Vector3(Random.Range(-laneEdge, laneEdge), 10f, 0f);
             blocks.Add(Instantiate(blockPrefab, spot, Quaternion.identity));
         }
+        
+        Vector3 RunnerPosition = transform.position;
+        RunnerPosition.x += Input.GetAxisRaw("Horizontal") * speed * Time.deltaTime;
+        RunnerPosition.x = Mathf.Clamp(RunnerPosition.x, -laneEdge, laneEdge);
+        transform.position = RunnerPosition;
+
 
     }
 }
