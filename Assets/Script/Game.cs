@@ -43,6 +43,11 @@ public class Game : MonoBehaviour
                 return;
             }
 
+            if(blocks[i].transform.position.y < 0f)
+            {
+                Destroy(blocks[i]);
+                blocks.RemoveAt(i);
+            }
         }
     }
 }
