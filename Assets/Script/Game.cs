@@ -39,7 +39,7 @@ public class Game : MonoBehaviour
 
             if(Mathf.Abs(CubeTempPos.x - transform.position.x) < 1f && Mathf.Abs(CubeTempPos.y - transform.position.y) < 1f)
             {
-                Debug.Log("Game Over ! Score = " + score);
+                Debug.Log("Game Over ! Score = " + (int)score);
                 enabled = false;
                 return;
             }
